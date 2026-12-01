@@ -1,15 +1,9 @@
 name: Lint
-on:
-  push:
-    branches:
-      - main
-      - release-v*
-  pull_request:
-  merge_group:
+on: push
 
 jobs:
   mypy:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - name: Set up Python
@@ -27,7 +21,7 @@ jobs:
       - run: mypy --show-column-numbers github tests
 
   pre-commit:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v4
@@ -46,7 +40,7 @@ jobs:
         run: pre-commit run --show-diff-on-failure --color=always --all-files
 
   docs:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v4
